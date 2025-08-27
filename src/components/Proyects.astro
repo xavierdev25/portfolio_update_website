@@ -1,0 +1,109 @@
+---
+import Image from "astro/components/Image.astro";
+import { SparklesText } from "./ui/sparkles-text";
+
+const projects = [
+  {
+    title: "UGuimar: Programa de educación",
+    description:
+      "Uguimar es una plataforma educativa online desarrollada con Angular, que ofrece cursos de programación, matemáticas y más, para distintas edades. Destaca por su diseño visual moderno, rutas de aprendizaje personalizadas y sistema de suscripción.",
+    image: "/proyects/UGuimar.webp",
+    technologies: [
+      { name: "Angular", icon: "/technologies/angular_icon.svg" },
+      { name: "Tailwind CSS", icon: "/technologies/tailwind_icon.svg" },
+      { name: "Spring Boot", icon: "/technologies/spring_icon.svg" },
+      { name: "PostgreSQL", icon: "/technologies/postgresql_icon.svg" },
+    ],
+  },
+  {
+    title: "AchtDev - Educación para todos",
+    description:
+      "AchtDev es una plataforma educativa online desarrollada como proyecto universitario para la academia GuimarBot. Inspirada en modelos como Platzi o EDTeam, se enfoca en el aprendizaje virtual accesible para todos.",
+    image: "/proyects/AchtDev.webp",
+    technologies: [
+      { name: "Astro", icon: "/technologies/astro_icon.svg" },
+      { name: "Tailwind CSS", icon: "/technologies/tailwind_icon.svg" },
+      { name: "NodeJS", icon: "/technologies/nodejs_icon.svg" },
+      { name: "Express JS", icon: "/technologies/express_icon.svg" },
+      { name: "MongoDB", icon: "/technologies/mongodb_icon.svg" },
+    ],
+  },
+  {
+    title: "Representaciones Jorzaba",
+    description:
+      "Representaciones Jorzaba es una aplicación de escritorio desarrollada como proyecto universitario para gestionar inventarios de la empresa del mismo nombre.",
+    image: "/proyects/Jorzaba.webp",
+    technologies: [
+      { name: "C#", icon: "/technologies/csharp_icon.svg" },
+      { name: "MySQL", icon: "/technologies/mysql_icon.svg" },
+    ],
+  },
+  {
+    title: "BoticBot - Tu IA para la salud",
+    description:
+      "BoticBot es una página web desarrollada como proyecto universitario para la farmacia Pharmacentral. Integra inteligencia artificial con Gemini para ofrecer atención al cliente mediante un chat que analiza síntomas y sugiere posibles enfermedades.",
+    image: "/proyects/BoticBot.webp",
+    technologies: [
+      { name: "React", icon: "/technologies/react_icon.svg" },
+      { name: "Tailwind CSS", icon: "/technologies/tailwind_icon.svg" },
+      { name: "Python", icon: "/technologies/python_icon.svg" },
+      { name: "MySQL", icon: "/technologies/mysql_icon.svg" },
+    ],
+  },
+  {
+    title: "FoodV - Pedidos de comida",
+    description:
+      "FoodV es una aplicación móvil desarrollada como proyecto universitario para el restaurante Fresco. Está enfocada en la venta de comida y gestión de pedidos a domicilio dentro del campus.",
+    image: "/proyects/FoodV.webp",
+    technologies: [
+      { name: "Java", icon: "/technologies/java_icon.svg" },
+      { name: "MySQL", icon: "/technologies/mysql_icon.svg" },
+    ],
+  },
+];
+---
+
+<section class="flex flex-col justify-center text-[#fffeee]">
+  <SparklesText className="font-onest mx-auto mb-6 sm:mb-12" client:load>Proyectos</SparklesText>
+  <section class="flex flex-col items-center justify-center gap-8 px-8 sm:p-8 lg:p-0">
+    {
+      projects.map((project, index) => (
+        <article class="flex flex-col items-center justify-center space-y-6 rounded-3xl border-[0.5px] border-[#fffeee] p-4 sm:p-6 lg:flex-row lg:space-y-0 lg:space-x-5 lg:p-8">
+          <div class="aspect-video w-full overflow-hidden rounded-2xl sm:max-w-md lg:max-w-96 lg:flex-shrink-0">
+            <Image
+              src={project.image}
+              width={400}
+              height={225}
+              format="webp"
+              alt={project.title}
+              class="h-full w-full object-cover"
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding={index === 0 ? "sync" : "async"}
+            />
+          </div>
+          <div class="md:ml-5">
+            <div>
+              <h2 class="font-inter mb-1 text-center text-xl font-extrabold sm:text-2xl lg:text-start">
+                {project.title}
+              </h2>
+              <p class="font-inter max-w-[650px] text-justify text-sm font-light md:text-base">
+                {project.description}
+              </p>
+            </div>
+            <div class="mt-4 flex-col items-center sm:mt-6">
+              <span class="font-onest text-base font-semibold sm:text-lg">Tecnologías:</span>
+              <div class="font-dmsans mt-1.5 flex flex-wrap gap-2 font-light sm:gap-x-8 sm:gap-y-2">
+                {project.technologies.map((tech) => (
+                  <li class="flex items-center space-x-1">
+                    <img src={tech.icon} class="h-4 w-4 sm:h-5 sm:w-5" alt={`${tech.name} icon`} />
+                    <span class="text-sm sm:text-base">{tech.name}</span>
+                  </li>
+                ))}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+</section>

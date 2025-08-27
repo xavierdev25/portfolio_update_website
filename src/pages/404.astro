@@ -1,0 +1,12 @@
+---
+import ErrorLayout from "../layouts/ErrorLayout.astro";
+import NotFound from "../components/404.astro";
+---
+
+<ErrorLayout title="404 - Página no encontrada">
+  <NotFound />
+</ErrorLayout>
+<script>
+  import { redirectTo404 } from "../lib/redirector";
+  redirectTo404();
+</script>

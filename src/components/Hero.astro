@@ -1,0 +1,25 @@
+---
+import TextPressure from "./ui/text_pressure";
+import Lanyard from "./ui/lanyard";
+---
+
+<section class="relative min-h-screen w-full overflow-hidden">
+  <div class="absolute inset-0 left-auto z-10 hidden w-full md:right-[-25%] md:block">
+    <Lanyard client:load />
+  </div>
+  <div class="flex min-h-screen items-center justify-center p-10 md:p-20 lg:p-42">
+    <TextPressure
+      text="Portfolio"
+      flex={true}
+      alpha={false}
+      stroke={false}
+      width={true}
+      weight={true}
+      italic={true}
+      textColor="#fffeee"
+      strokeColor="#ff0000"
+      minFontSize={2}
+      client:load
+    />
+  </div>
+</section>

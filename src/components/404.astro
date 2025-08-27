@@ -1,0 +1,61 @@
+---
+import FuzzyText from "./ui/fuzzy_text";
+import Particles from "./ui/particles";
+import { ShinyButton } from "./ui/shiny-button";
+---
+
+<div class="relative flex min-h-screen items-center justify-center bg-black">
+  <div class="absolute inset-0 z-0">
+    <Particles
+      particleColors={["#fff", "#fff", "#fff"]}
+      particleCount={100}
+      particleSpread={10}
+      speed={0.1}
+      particleBaseSize={50}
+      moveParticlesOnHover={false}
+      alphaParticles={true}
+      disableRotation={false}
+      className=""
+      client:visible
+    />
+  </div>
+
+  <div class="relative z-10 flex flex-col items-center px-4 text-center">
+    <div class="my-2 w-full">
+      <FuzzyText
+        baseIntensity={0.15}
+        hoverIntensity={0.5}
+        enableHover={true}
+        fontSize="clamp(6rem, 25vw, 12rem)"
+        fontFamily="DM Sans"
+        fontWeight={900}
+        color="#fff"
+        text="404"
+        client:visible
+      />
+    </div>
+
+    <div class="mb-8 w-full">
+      <FuzzyText
+        baseIntensity={0.15}
+        hoverIntensity={0.5}
+        enableHover={true}
+        fontSize="clamp(1.25rem, 4vw, 2.5rem)"
+        fontFamily="DM Sans"
+        fontWeight={700}
+        color="#fff"
+        text="PÁGINA NO ENCONTRADA"
+        client:visible
+      />
+    </div>
+
+    <div class="flex justify-center">
+      <a href="/">
+        <ShinyButton
+          className="mt-4 border border-white px-6 py-3 text-sm font-medium sm:px-6 sm:py-2.5 sm:text-base md:px-8 md:py-3 md:text-base"
+          client:load>Volver a inicio</ShinyButton
+        >
+      </a>
+    </div>
+  </div>
+</div>

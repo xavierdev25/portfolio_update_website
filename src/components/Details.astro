@@ -1,0 +1,121 @@
+---
+import { TextAnimate } from "./ui/TextAnimate";
+
+const socialLinks = [
+  { platform: "Instagram", icon: "instagram.svg", url: "https://www.instagram.com/friendtech25" },
+  { platform: "GitHub", icon: "github.svg", url: "https://github.com/XavierM25" },
+  {
+    platform: "LinkedIn",
+    icon: "linkedin.svg",
+    url: "https://www.linkedin.com/in/davidmonta%C3%B1o25/",
+  },
+];
+
+const skills = [
+  [
+    { name: "After Effects", logo: "/skillLogos/after-effects.svg" },
+    { name: "Photoshop", logo: "/skillLogos/photoshop.svg" },
+    { name: "Premiere", logo: "/skillLogos/premiere.svg" },
+    { name: "Angular", logo: "/skillLogos/angular.svg" },
+    { name: "Astro", logo: "/skillLogos/astro.svg" },
+  ],
+  [
+    { name: "React", logo: "/skillLogos/react_dark.svg" },
+    { name: "Tailwind CSS", logo: "/skillLogos/tailwindcss.svg" },
+    { name: "JavaScript", logo: "/skillLogos/javascript.svg" },
+    { name: "TypeScript", logo: "/skillLogos/typescript.svg" },
+    { name: "Figma", logo: "/skillLogos/figma.svg" },
+  ],
+];
+---
+
+<section
+  class="flex flex-col items-center justify-center space-y-14 p-12 text-[#fffeee] lg:flex-row lg:items-start lg:space-y-0 lg:space-x-32 lg:px-24"
+>
+  <article class="w-full max-w-full space-y-10 sm:max-w-lg">
+    <div>
+      <TextAnimate
+        className="font-dmsans pb-2 text-xl font-extrabold md:text-2xl lg:text-3xl"
+        delay={0.3}
+        duration={0.4}
+        animation="blurInUp"
+        by="character"
+        once
+        client:visible
+        text="Sobre mí"
+      />
+      <p class="font-poppins max-w-2xl text-sm md:text-base lg:text-lg">
+        Soy David Montaño, un desarrollador frontend y diseñador UX/UI apasionado por crear
+        experiencias web intuitivas y visualmente atractivas. Me especializo en construir interfaces
+        modernas utilizando tecnologías actuales.
+      </p>
+    </div>
+
+    <div>
+      <TextAnimate
+        className="font-dmsans pb-2 text-xl font-extrabold md:text-2xl lg:text-3xl"
+        delay={0.3}
+        duration={0.4}
+        animation="blurInUp"
+        by="character"
+        once
+        client:visible
+        text="Educación"
+      />
+      <div class="flex items-center space-x-6">
+        <img src="/UCV.svg" class="h-9 w-auto" alt="Logo Universidad César Vallejo" />
+        <div>
+          <span class="font-onest text-sm font-semibold md:text-lg lg:text-xl"
+            >Universidad César Vallejo</span
+          >
+          <p class="font-inter text-sm font-light md:text-lg">Ingeniería de Sistemas</p>
+          <p class="font-inter text-sm font-light md:text-lg">2022 - Actualmente (7° ciclo)</p>
+        </div>
+        <a
+          class="ml-4"
+          href="https://www.ucv.edu.pe/"
+          aria-label="Visitar página de Universidad César Vallejo"
+        >
+          <img src="/icons/ChevronRight.svg" class="h-8 w-8" alt="Icon Right" />
+        </a>
+      </div>
+    </div>
+
+    <div class="flex space-x-8">
+      {
+        socialLinks.map(({ platform, icon, url }) => (
+          <a href={url} aria-label={`Visitar perfil de ${platform}`}>
+            <img src={icon} class="h-6 w-6 md:h-8 md:w-8" alt={`Logo ${platform}`} />
+          </a>
+        ))
+      }
+    </div>
+  </article>
+  <article class="w-full max-w-full sm:max-w-lg">
+    <TextAnimate
+      className="font-dmsans pb-6 text-2xl font-extrabold sm:text-3xl lg:text-4xl"
+      delay={0.3}
+      duration={0.4}
+      animation="blurInUp"
+      by="character"
+      once
+      text="Habilidades técnicas"
+      client:visible
+    />
+    <div class="space-y-6">
+      {
+        skills.map((skillRow) => (
+          <div class="flex flex-wrap justify-center gap-4 sm:justify-start sm:gap-6 lg:gap-8">
+            {skillRow.map((skill) => (
+              <img
+                src={skill.logo}
+                class="h-7.5 w-7.5 sm:h-12 sm:w-12 md:h-14 md:w-14 lg:h-10 lg:w-10 xl:h-16 xl:w-16"
+                alt={`Logo ${skill.name}`}
+              />
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </article>
+</section>

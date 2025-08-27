@@ -1,0 +1,184 @@
+---
+import { InteractiveHoverButton } from "./ui/interactive-hover-button";
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogFooter,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
+} from "@/components/starwind/dialog";
+import { Button } from "@/components/starwind/button";
+import { Input } from "@/components/starwind/input";
+import { Textarea } from "@/components/starwind/textarea";
+---
+
+<section
+  class="flex min-h-[25vh] items-center justify-center px-8 py-12 text-[#fffeee] sm:px-8 md:p-0"
+>
+  <article class="flex w-full max-w-xl flex-col items-center justify-center space-y-8">
+    <h2 class="font-inter text-center text-xl font-medium sm:text-2xl">
+      ¿Listo para dar el siguiente paso en su negocio?
+    </h2>
+
+    <Dialog>
+      <DialogTrigger asChild>
+        <InteractiveHoverButton
+          className="font-onest mx-auto justify-center rounded-lg bg-transparent px-6 py-3 text-base sm:px-14 sm:text-lg"
+          client:load>Vamos a hablar</InteractiveHoverButton
+        >
+      </DialogTrigger>
+      <DialogContent class="items-center justify-center bg-[#0c0c0c] p-8 text-[#fffeee]">
+        <form id="contact-form" class="contents" autocomplete="off">
+          <DialogHeader>
+            <DialogTitle class="font-onest">Contáctame</DialogTitle>
+            <DialogDescription class="font-onest font-light">
+              ¡Conecta conmigo para crear experiencias web únicas!.
+            </DialogDescription>
+          </DialogHeader>
+          <div class="flex flex-col space-y-4 py-6">
+            <Input
+              id="email"
+              name="email"
+              type="email"
+              size="md"
+              placeholder="Correo electrónico"
+              class="font-inter bg-[#0c0c0c] text-[#fffeee] placeholder:text-[#fffeee]/50"
+              maxlength={128}
+              required
+            />
+            <Textarea
+              id="message"
+              name="message"
+              placeholder="Mensaje"
+              class="font-inter bg-[#0c0c0c] text-[#fffeee] placeholder:text-[#fffeee]/50"
+              maxlength={512}
+              required
+            />
+          </div>
+          <DialogFooter>
+            <div class="flex w-full flex-col items-end gap-2">
+              <div class="flex gap-2">
+                <DialogClose asChild>
+                  <Button
+                    type="button"
+                    class="font-onest font-medium hover:bg-[#cf2c2c] hover:text-[#0c0c0c]"
+                    variant="outline">Cancelar</Button
+                  >
+                </DialogClose>
+                <Button
+                  class="font-onest border bg-[#fffeee] font-medium text-[#0c0c0c] hover:border hover:border-[#fffeee] hover:bg-[#0c0c0c] hover:text-[#fffeee]"
+                  type="submit"
+                  id="submit-button">Enviar</Button
+                >
+              </div>
+            </div>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  </article>
+</section>
+
+<script>
+  import { toast } from "@pheralb/toast";
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("contact-form") as HTMLFormElement | null;
+    const submitButton = document.getElementById("submit-button") as HTMLButtonElement | null;
+
+    if (!form || !submitButton) {
+      console.error("No se encontraron todos los elementos necesarios");
+      return;
+    }
+
+    if (typeof form.reset === "function") {
+      form.reset();
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (submitButton) {
+        submitButton.disabled = true;
+      }
+
+      const formData = new FormData(form);
+      const email = formData.get("email") as string;
+      const message = formData.get("message") as string;
+
+      const sendEmail = async (): Promise<any> => {
+        try {
+          console.log("Enviando datos:", { email, message });
+
+          const response = await fetch("/api/send-email", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email, message }),
+          });
+
+          // Primero verificar si la respuesta está bien antes de intentar parsearla
+          if (!response.ok) {
+            const errorText = await response.text();
+            console.error("Error en la respuesta del servidor:", response.status, errorText);
+            throw new Error(`Error del servidor: ${response.status}`);
+          }
+
+          // Verificar si hay contenido antes de parsear
+          const text = await response.text();
+          if (!text || text.trim() === "") {
+            throw new Error("Respuesta vacía del servidor");
+          }
+
+          const data = JSON.parse(text);
+
+          if (!data.success) {
+            throw new Error(data.error || "Error al enviar el mensaje");
+          }
+
+          return data;
+        } catch (error) {
+          console.error("Error en envío del formulario:", error);
+          throw error;
+        }
+      };
+
+      toast.loading({
+        text: "Enviando mensaje...",
+        options: {
+          promise: sendEmail(),
+          success: "¡Mensaje enviado con éxito!",
+          error: "No se pudo enviar el mensaje",
+          autoDismiss: true,
+          onSuccess: () => {
+            if (typeof form.reset === "function") {
+              form.reset();
+            }
+
+            setTimeout(() => {
+              const closeButton = document.querySelector(
+                "[data-dialog-close]"
+              ) as HTMLButtonElement | null;
+              if (closeButton && typeof closeButton.click === "function") {
+                closeButton.click();
+              }
+            }, 1000);
+          },
+          onError: (error: any) => {
+            console.error("Error en la respuesta:", error);
+          },
+        },
+      });
+
+      setTimeout(() => {
+        if (submitButton) {
+          submitButton.disabled = false;
+        }
+      }, 2000);
+    });
+  });
+</script>

@@ -1,0 +1,29 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import Details from "@/components/Details.astro";
+import Proyects from "@/components/Proyects.astro";
+import Contact from "@/components/Contact.astro";
+import Footer from "@/components/Footer.astro";
+import ScrollVelocity from "@/components/ui/scroll-velocity";
+import Cards from "@/components/Cards.astro";
+---
+
+<Layout>
+  <main class="space-y-12 sm:space-y-20 lg:space-y-50">
+    <Hero />
+    <Details />
+    <Cards />
+    <Proyects />
+    <article class="py-6 sm:py-12">
+      <ScrollVelocity
+        texts={["Diseño webs intuitivas", "Frontend & UX/UI"]}
+        velocity={50}
+        className="custom-scroll-text font-dmsans text-[#fffeee]"
+        client:visible
+      />
+    </article>
+    <Contact />
+    <Footer />
+  </main>
+</Layout>

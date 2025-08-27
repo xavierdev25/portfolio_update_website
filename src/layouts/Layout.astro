@@ -1,0 +1,90 @@
+---
+import "@/styles/global.css";
+import "@/styles/starwind.css";
+import SplashCursor from "@/components/ui/splash_cursor.jsx";
+import { Toaster } from "@pheralb/toast";
+const canonicalURL = new URL(
+  Astro.url.pathname,
+  Astro.site || "https://portofolioo-eta.vercel.app"
+).toString();
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = "DaviX Studios | Desarrollador Web & Diseñador UX/UI",
+  description = "Estudiante de 7mo ciclo en la Universidad César Vallejo, especializado en programación FrontEnd con experiencia en frameworks como Angular, React y Astro. Enfocado en el desarrollo de aplicaciones web y móviles, optimización y mejora de la experiencia del usuario.",
+  image = "/og-image.png",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/D.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta
+      property="og:image"
+      content={new URL(image, Astro.site || "https://portofolioo-eta.vercel.app")}
+    />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content="DaviX Studios" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta
+      property="twitter:image"
+      content={new URL(image, Astro.site || "https://portofolioo-eta.vercel.app")}
+    />
+
+    <meta
+      name="keywords"
+      content="desarrollo web, diseño UX/UI, frontend, React, Angular, Astro, programador, portfolio, David Montaño, aplicaciones web, experiencia de usuario"
+    />
+
+    <meta name="author" content="David Montaño" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0c0c0c" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "David Montaño",
+        "url": "https://portofolioo-eta.vercel.app",
+        "jobTitle": "Desarrollador Web & Diseñador UX/UI",
+        "knowsAbout": ["Frontend Development", "UX/UI Design", "React", "Angular", "Astro"],
+        "sameAs": [
+          "https://www.instagram.com/friendtech25",
+          "https://github.com/XavierM25",
+          "https://www.linkedin.com/in/davidmontaño25/"
+        ]
+      }
+    </script>
+  </head>
+  <body class="m-0 h-full w-full bg-[#0c0c0c]">
+    <div class="hidden md:block">
+      <SplashCursor client:visible />
+    </div>
+    <slot />
+    <Toaster client:load />
+  </body>
+</html>
